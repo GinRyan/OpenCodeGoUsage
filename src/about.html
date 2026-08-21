@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>关于 OpenCode Go Usage</title>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+          "Microsoft YaHei", sans-serif;
+        background: #fafafa;
+        color: #222;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        padding: 32px 36px;
+        user-select: none;
+      }
+      .logo {
+        width: 64px;
+        height: 64px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #4f46e5, #7c3aed);
+        color: #fff;
+        font-size: 30px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 16px;
+        box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+      }
+      h1 {
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+      .version {
+        font-size: 13px;
+        color: #888;
+        margin-bottom: 6px;
+      }
+      .author {
+        font-size: 14px;
+        color: #555;
+        margin-bottom: 20px;
+      }
+      .desc {
+        font-size: 13px;
+        color: #555;
+        line-height: 1.7;
+        text-align: center;
+        margin-bottom: 24px;
+      }
+      .divider {
+        width: 100%;
+        border: none;
+        border-top: 1px solid #e5e5e5;
+        margin-bottom: 20px;
+      }
+      .license {
+        font-size: 13px;
+        color: #444;
+        line-height: 1.8;
+        text-align: center;
+        margin-bottom: 12px;
+      }
+      .license strong {
+        color: #4f46e5;
+      }
+      .link {
+        display: inline-block;
+        font-size: 13px;
+        color: #4f46e5;
+        text-decoration: none;
+        word-break: break-all;
+        margin-bottom: 24px;
+      }
+      .link:hover {
+        text-decoration: underline;
+      }
+      .close-btn {
+        padding: 8px 32px;
+        font-size: 14px;
+        border: none;
+        border-radius: 6px;
+        background: #4f46e5;
+        color: #fff;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .close-btn:hover {
+        background: #4338ca;
+      }
+      @media (prefers-color-scheme: dark) {
+        body { background: #1e1e1e; color: #e0e0e0; }
+        .version { color: #888; }
+        .author, .desc, .license { color: #aaa; }
+        .divider { border-top: 1px solid #333; }
+        .license strong { color: #818cf8; }
+        .link { color: #818cf8; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="logo">OC</div>
+    <h1>OpenCode Go Usage</h1>
+    <div class="version">版本 0.3.0</div>
+    <div class="author">作者：GinRyan</div>
+    <div class="desc">
+      一个基于 Tauri 2 的轻量桌面小挂件，<br />
+      用于随时查看 OpenCode Go 的 Credits 用量。
+    </div>
+    <hr class="divider" />
+    <div class="license">
+      本软件使用 <strong>MIT 协议</strong> 开源发布。<br />
+      基于 MIT 许可证，你可以自由使用、修改与分发本软件。
+    </div>
+    <a class="link" href="https://github.com/GinRyan/OpenCodeGoUsage" target="_blank">
+      https://github.com/GinRyan/OpenCodeGoUsage
+    </a>
+    <br />
+    <button class="close-btn" id="close-btn">关闭</button>
+
+    <script type="module">
+      import { getCurrentWindow } from "@tauri-apps/api/window";
+
+      document.getElementById("close-btn").addEventListener("click", async () => {
+        const win = getCurrentWindow();
+        await win.close();
+      });
+    </script>
+  </body>
+</html>

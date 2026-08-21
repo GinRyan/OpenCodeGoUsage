@@ -1,0 +1,10 @@
+node_modules
+dist
+src-tauri/target
+src-tauri/gen
+.DS_Store
+*.log
+
+# Sensitive / local tooling (not part of the app)
+.dsh-home/
+rustup-init.exe

@@ -1,0 +1,35 @@
+[package]
+name = "opencode-go-usage"
+version = "0.3.0"
+description = "OpenCode Go Credits 用量查询小工具"
+authors = ["opencode-go-usage"]
+edition = "2021"
+
+[lib]
+name = "opencode_go_usage_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+dirs = "6"
+chrono = { version = "0.4", features = ["clock"] }
+base64 = "0.22"
+tokio = { version = "1", features = ["rt-multi-thread", "time", "macros"] }
+
+[features]
+# This empty feature keeps tauri-build happy for non-default situations.
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

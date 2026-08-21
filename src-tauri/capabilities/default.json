@@ -1,0 +1,11 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "ä¸»çªå£è½åéåï¼æææ ¸å¿é»è®¤æé + çªå£æå¨ãTauri v2 ç data-tauri-drag-region ä¸ startDragging() åºå±é½èµ° start_dragging IPCï¼core:window:default ä¸åå«è¯¥æéï¼å¿é¡»æ¾å¼å¼å¯ï¼å¦åæ è¾¹æ¡çªå£æ æ³æå¨ã",
+  "windows": ["main", "about"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-start-dragging",
+    "core:window:allow-start-resize-dragging"
+  ]
+}

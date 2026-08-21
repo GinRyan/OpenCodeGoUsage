@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OpenCode Go Usage</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="app" class="widget">
+      <!-- 顶部拖动区：通过 JS 调用 Tauri startDragging() API -->
+      <div id="drag-area" class="drag-bar">
+        <span class="drag-handle">⠿ OpenCode Go Usage</span>
+      </div>
+
+      <!-- Context menu for the widget -->
+      <div id="context-menu" class="context-menu hidden">
+        <div class="menu-item" id="ctx-refresh">刷新</div>
+        <div class="menu-item" id="ctx-hide">隐藏到托盘</div>
+        <div class="menu-sep"></div>
+        <div class="menu-item danger" id="ctx-quit">退出</div>
+      </div>
+
+      <!-- Settings card shown when no API key is configured -->
+      <section id="setup-card" class="setup-card hidden">
+        <h2>首次使用</h2>
+        <p class="sub">请填写你的 OpenCode API Key（仅保存在本机 Rust 后端，不会显示在界面）</p>
+        <input id="api-key-input" type="password" placeholder="sk-..." autocomplete="off" />
+        <div class="setup-actions">
+          <button id="setup-save" class="primary">保存并查询</button>
+        </div>
+        <p id="setup-error" class="error-text hidden"></p>
+      </section>
+
+      <!-- Main usage view -->
+      <section id="usage-view" class="usage-view hidden">
+        <div class="windows" id="windows-list"></div>
+
+        <div class="footer">
+          <span id="updated-at" class="updated-at">尚未查询</span>
+          <div class="footer-btns">
+            <button id="btn-refresh" title="刷新">↻</button>
+            <button id="btn-theme" title="主题">◐</button>
+            <button id="btn-settings" title="设置">⚙</button>
+            <button id="btn-minimize" title="隐藏到托盘">—</button>
+            <button id="btn-quit" title="退出">✕</button>
+          </div>
+        </div>
+
+        <div id="error-banner" class="error-banner hidden"><span id="error-text"></span><button id="error-close">✕</button></div>
+
+        <!-- Collapsible settings / raw JSON detail -->
+        <div class="detail">
+          <div class="detail-toggle" id="detail-toggle">⚙ 设置与明细 <span id="detail-chevron">▾</span></div>
+          <div class="detail-body hidden" id="detail-body">
+            <div class="setting-row">
+              <label for="auto-refresh">自动刷新</label>
+              <input type="checkbox" id="auto-refresh" />
+            </div>
+            <div class="setting-row">
+              <label for="refresh-interval">刷新间隔</label>
+              <select id="refresh-interval">
+                <option value="60">1 分钟</option>
+                <option value="120">2 分钟</option>
+                <option value="300">5 分钟</option>
+                <option value="600">10 分钟</option>
+                <option value="1800">30 分钟</option>
+                <option value="3600">60 分钟</option>
+              </select>
+            </div>
+            <div class="setting-row">
+              <label for="theme-select">主题</label>
+              <select id="theme-select">
+                <option value="auto">跟随系统</option>
+                <option value="dark">深色</option>
+                <option value="light">浅色</option>
+              </select>
+            </div>
+            <div class="setting-row">
+              <label>API Key</label>
+              <span class="key-status" id="key-status">已配置 ✓</span>
+            </div>
+            <div class="key-edit hidden" id="key-edit">
+              <input id="new-key-input" type="password" placeholder="输入新的 API Key" autocomplete="off" />
+              <div class="key-edit-actions">
+                <button id="key-save" class="primary">保存</button>
+                <button id="key-clear" class="danger-btn">清除</button>
+              </div>
+            </div>
+            <button id="key-edit-toggle" class="link-btn">修改 Key</button>
+            <div class="raw-wrap">
+              <label>原始接口响应</label>
+              <pre id="raw-json">-</pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
