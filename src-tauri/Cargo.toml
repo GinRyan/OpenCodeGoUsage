@@ -2,7 +2,7 @@
 name = "opencode-go-usage"
 version = "0.3.0"
 description = "OpenCode Go Credits 用量查询小工具"
-authors = ["opencode-go-usage"]
+authors = ["GinRyan"]
 edition = "2021"
 
 [lib]
