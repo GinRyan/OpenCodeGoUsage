@@ -297,17 +297,6 @@ pub fn run() {
                 });
             }
 
-            // Intercept about window close -> hide (so it can be re-shown later).
-            if let Some(win) = handle.get_webview_window("about") {
-                let about_win = win.clone();
-                win.on_window_event(move |event| {
-                    if let tauri::WindowEvent::CloseRequested { api, .. } = event {
-                        api.prevent_close();
-                        let _ = about_win.hide();
-                    }
-                });
-            }
-
             // Initial query + start auto refresh if enabled.
             {
                 let st: State<'_, AppState> = app.state();

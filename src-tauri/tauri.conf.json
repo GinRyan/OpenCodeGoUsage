@@ -26,23 +26,6 @@
         "shadow": false,
         "visible": true,
         "center": false
-      },
-      {
-        "label": "about",
-        "title": "关于 OpenCode Go Usage",
-        "url": "about.html",
-        "width": 420,
-        "height": 520,
-        "minWidth": 360,
-        "minHeight": 460,
-        "resizable": false,
-        "decorations": true,
-        "transparent": false,
-        "alwaysOnTop": true,
-        "skipTaskbar": true,
-        "shadow": true,
-        "visible": false,
-        "center": true
       }
     ],
     "security": {

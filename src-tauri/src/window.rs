@@ -1,4 +1,4 @@
-use tauri::{AppHandle, Manager, WebviewWindow};
+use tauri::{AppHandle, Manager, WebviewWindow, WebviewUrl, WindowEvent};
 
 use crate::config::AppConfig;
 
@@ -46,10 +46,45 @@ pub fn toggle_window(app: &AppHandle) {
     }
 }
 
+/// Show the About window. The window is created lazily on first use so that
+/// startup is not blocked by loading the about page.
 pub fn show_about_window(app: &AppHandle) {
+    // If the window already exists, just show it.
     if let Some(win) = app.get_webview_window("about") {
         let _ = win.show();
         let _ = win.unminimize();
         let _ = win.set_focus();
+        return;
+    }
+
+    // Otherwise create it lazily.
+    let builder = tauri::WebviewWindowBuilder::new(
+        app,
+        "about",
+        WebviewUrl::App("about.html".into()),
+    )
+    .title("关于 OpenCode Go Usage")
+    .inner_size(420.0, 520.0)
+    .min_inner_size(360.0, 460.0)
+    .resizable(false)
+    .decorations(true)
+    .always_on_top(true)
+    .skip_taskbar(true)
+    .center();
+
+    match builder.build() {
+        Ok(win) => {
+            // Intercept close -> hide so it can be re-shown later.
+            let about_win = win.clone();
+            win.on_window_event(move |event| {
+                if let WindowEvent::CloseRequested { api, .. } = event {
+                    api.prevent_close();
+                    let _ = about_win.hide();
+                }
+            });
+            let _ = win.show();
+            let _ = win.set_focus();
+        }
+        Err(_) => {}
     }
 }
