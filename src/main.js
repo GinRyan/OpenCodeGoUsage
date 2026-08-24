@@ -39,6 +39,20 @@ function formatResetTime(iso) {
   return `重置于 ${d.getMonth() + 1}月${d.getDate()}日`;
 }
 
+function remainingText(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return "";
+  const diff = d.getTime() - Date.now();
+  if (diff < 0) return "已重置";
+  const ONE_DAY = 86400000;
+  if (diff < ONE_DAY) {
+    const hours = Math.max(1, Math.floor(diff / 3600000));
+    return `还剩 ${hours} 小时`;
+  }
+  return `还剩 ${Math.ceil(diff / ONE_DAY)} 天`;
+}
+
 function formatResetLong(iso) {
   if (!iso) return "";
   const d = new Date(iso);
@@ -83,7 +97,14 @@ function renderUsage(data) {
     const pctText = typeof pct === "number" ? `${Math.round(pct * 10) / 10}%` : "—";
     const pctVal = typeof pct === "number" ? Math.max(0, Math.min(100, pct)) : 0;
     const statusBadge = w.status && w.status !== "ok" ? `<span class="win-status">状态异常(${escapeHtml(String(w.status))})</span>` : "";
-    const resetText = w.resets_at ? formatResetTime(w.resets_at) : "";
+    const resetParts = [];
+    if (w.resets_at) {
+      const t = formatResetTime(w.resets_at);
+      if (t) resetParts.push(t);
+      const r = remainingText(w.resets_at);
+      if (r) resetParts.push(r);
+    }
+    const resetText = resetParts.length ? `<div class="win-reset">${resetParts.join(" · ")}</div>` : "";
     const absParts = [];
     if (w.absolute && typeof w.absolute === "object") {
       if (typeof w.absolute.remaining === "number") absParts.push(`剩余 ${w.absolute.remaining}`);
@@ -96,7 +117,7 @@ function renderUsage(data) {
       <div class="win-head"><span class="win-name">${escapeHtml(w.label || w.key || "?")}</span>${statusBadge}</div>
       <div class="win-percent">${pctText}<span class="unit"> / ${typeof pct === "number" ? "已用" : ""}</span></div>
       <div class="progress"><div class="progress-bar ${progressClass(pctVal)}" style="width:${pctVal}%"></div></div>
-      ${resetText ? `<div class="win-reset">${resetText}</div>` : ""}
+      ${resetText}
       ${absText}
     `;
     list.appendChild(card);
